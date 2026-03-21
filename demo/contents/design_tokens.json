@@ -1,0 +1,96 @@
+{
+  "brand": {
+    "name": "Notebook Atlas",
+    "logo": {
+      "shape": "hexagon",
+      "accent": "teal"
+    }
+  },
+  "color": {
+    "canvas": {
+      "default": "#f7f4ed",
+      "muted": "#ede6d8",
+      "inverse": "#1d2b36"
+    },
+    "text": {
+      "default": "#17212b",
+      "subtle": "#4f5d6a",
+      "inverse": "#f7f4ed"
+    },
+    "status": {
+      "success": "#1f7a4d",
+      "warning": "#b36a12",
+      "danger": "#aa2d2d",
+      "info": "#0b6fa4"
+    }
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 20,
+    "xl": 32
+  },
+  "typography": {
+    "family": {
+      "display": "\"Space Grotesk\", sans-serif",
+      "body": "\"IBM Plex Sans\", sans-serif",
+      "mono": "\"IBM Plex Mono\", monospace"
+    },
+    "scale": {
+      "caption": {
+        "size": 12,
+        "lineHeight": 16
+      },
+      "body": {
+        "size": 14,
+        "lineHeight": 22
+      },
+      "title": {
+        "size": 28,
+        "lineHeight": 34
+      }
+    }
+  },
+  "components": {
+    "toolbar": {
+      "height": 40,
+      "paddingX": 12,
+      "gap": 8
+    },
+    "panel": {
+      "radius": 14,
+      "shadow": {
+        "x": 0,
+        "y": 12,
+        "blur": 28,
+        "color": "rgba(23, 33, 43, 0.12)"
+      }
+    },
+    "graphNode": {
+      "minWidth": 172,
+      "borderWidth": 1,
+      "states": {
+        "default": {
+          "background": "#ffffff",
+          "border": "#d0c4af"
+        },
+        "selected": {
+          "background": "#fff7e7",
+          "border": "#d08a00"
+        }
+      }
+    }
+  },
+  "motion": {
+    "durationMs": {
+      "fast": 120,
+      "base": 180,
+      "slow": 260
+    },
+    "easing": {
+      "standard": [0.2, 0.0, 0.0, 1.0],
+      "emphasis": [0.16, 1.0, 0.3, 1.0]
+    }
+  }
+}

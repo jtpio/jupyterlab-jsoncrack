@@ -1,0 +1,69 @@
+{
+  "application": "JupyterLab",
+  "shell": {
+    "mode": "multiple-document",
+    "currentWidget": "service_topology.json",
+    "leftArea": {
+      "collapsed": false,
+      "widgets": ["filebrowser", "running", "table-of-contents"]
+    },
+    "mainArea": {
+      "dock": {
+        "type": "tab-area",
+        "currentIndex": 1,
+        "widgets": [
+          "jsoncrack_demo.ipynb",
+          "service_topology.json",
+          "workspace_state.json"
+        ]
+      }
+    },
+    "downArea": {
+      "size": 0,
+      "widgets": []
+    }
+  },
+  "settings": {
+    "jupyterlab-jsoncrack:plugin": {
+      "useAsDefaultViewer": true,
+      "layoutDirection": "RIGHT",
+      "centerOnLayout": true,
+      "trackpadZoom": false,
+      "maxRenderableNodes": 1500
+    },
+    "@jupyterlab/filebrowser-extension:browser": {
+      "showLastModifiedColumn": true,
+      "showFileSizeColumn": true,
+      "sortNotebooksFirst": true
+    },
+    "@jupyterlab/apputils-extension:themes": {
+      "theme": "JupyterLab Light"
+    }
+  },
+  "recentDocuments": [
+    {
+      "path": "service_topology.json",
+      "factory": "JSON Crack",
+      "pinned": true
+    },
+    {
+      "path": "jsoncrack_demo.ipynb",
+      "factory": "Notebook"
+    }
+  ],
+  "commands": {
+    "palette": [
+      "filebrowser:open-path",
+      "docmanager:open",
+      "settingeditor:open"
+    ],
+    "custom": {
+      "demo:open-service-topology": {
+        "label": "Open service topology in JSON Crack",
+        "args": {
+          "path": "service_topology.json"
+        }
+      }
+    }
+  }
+}

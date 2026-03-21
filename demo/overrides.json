@@ -1,0 +1,8 @@
+{
+  "@jupyterlab/notebook-extension:tracker": {
+    "windowingMode": "contentVisibility"
+  },
+  "jupyterlab-jsoncrack:plugin": {
+    "useAsDefaultViewer": true
+  }
+}

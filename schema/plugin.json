@@ -1,0 +1,107 @@
+{
+  "jupyter.lab.shortcuts": [],
+  "title": "jupyterlab-jsoncrack",
+  "description": "Settings for the JSON Crack document viewer.",
+  "jupyter.lab.toolbars": {
+    "JSON Crack": [{ "name": "layoutDirection", "rank": 20 }]
+  },
+  "jupyter.lab.transform": true,
+  "type": "object",
+  "properties": {
+    "toolbar": {
+      "title": "JSON Crack toolbar items",
+      "description": "Note: To disable a toolbar item,\ncopy it to User Preferences and add the\n\"disabled\" key. The following example will disable the layout selector:\n{\n  \"toolbar\": [\n    {\n      \"name\": \"layoutDirection\",\n      \"disabled\": true\n    }\n  ]\n}\n\nToolbar description:",
+      "items": {
+        "$ref": "#/definitions/toolbarItem"
+      },
+      "type": "array",
+      "default": []
+    },
+    "useAsDefaultViewer": {
+      "type": "boolean",
+      "title": "Use as default viewer",
+      "description": "Open `.json`, `.yaml`, `.yml`, and `.csv` files with JSON Crack by default. Disable this to restore JupyterLab's text editor as the default opener.",
+      "default": false
+    },
+    "layoutDirection": {
+      "type": "string",
+      "title": "Layout direction",
+      "description": "Graph layout direction passed to jsoncrack-react.",
+      "enum": ["RIGHT", "DOWN", "LEFT", "UP"],
+      "default": "RIGHT"
+    },
+    "trackpadZoom": {
+      "type": "boolean",
+      "title": "Enable trackpad zoom",
+      "description": "Enable two-finger trackpad gesture zoom behavior.",
+      "default": false
+    },
+    "centerOnLayout": {
+      "type": "boolean",
+      "title": "Center on layout",
+      "description": "Re-center the graph after initial or major layout changes.",
+      "default": true
+    },
+    "maxRenderableNodes": {
+      "type": "integer",
+      "title": "Maximum renderable nodes",
+      "description": "Safety limit for how many graph nodes JSON Crack will render before showing a fallback message.",
+      "minimum": 1,
+      "default": 1500
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "toolbarItem": {
+      "properties": {
+        "name": {
+          "title": "Unique name",
+          "type": "string"
+        },
+        "args": {
+          "title": "Command arguments",
+          "type": "object"
+        },
+        "command": {
+          "title": "Command id",
+          "type": "string",
+          "default": ""
+        },
+        "disabled": {
+          "title": "Whether the item is ignored or not",
+          "type": "boolean",
+          "default": false
+        },
+        "icon": {
+          "title": "Item icon id",
+          "description": "If defined, it will override the command icon",
+          "type": "string"
+        },
+        "label": {
+          "title": "Item label",
+          "description": "If defined, it will override the command label",
+          "type": "string"
+        },
+        "caption": {
+          "title": "Item caption",
+          "description": "If defined, it will override the command caption",
+          "type": "string"
+        },
+        "type": {
+          "title": "Item type",
+          "type": "string",
+          "enum": ["command", "spacer"]
+        },
+        "rank": {
+          "title": "Item rank",
+          "type": "number",
+          "minimum": 0,
+          "default": 50
+        }
+      },
+      "required": ["name"],
+      "additionalProperties": false,
+      "type": "object"
+    }
+  }
+}

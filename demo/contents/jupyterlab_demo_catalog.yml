@@ -1,0 +1,73 @@
+source:
+  repository: jupyterlab/jupyterlab-demo
+  branch: master
+  homepage: https://github.com/jupyterlab/jupyterlab-demo
+
+binder:
+  environment:
+    file: .binder/environment.yml
+    channels:
+      - conda-forge
+      - nodefaults
+  startup_files:
+    - .binder/postBuild
+    - .binder/workspace.json
+
+notebooks:
+  kernels:
+    cpp:
+      - notebooks/Cpp.ipynb
+    julia:
+      - notebooks/Julia.ipynb
+    python:
+      - notebooks/Data.ipynb
+      - notebooks/Fasta.ipynb
+      - notebooks/Lorenz.ipynb
+    r:
+      - notebooks/R.ipynb
+  supporting_files:
+    audio:
+      - notebooks/audio/audio.wav
+    images:
+      - notebooks/images/marie.png
+      - notebooks/images/xeus-cling.png
+      - notebooks/images/xtensor.png
+      - notebooks/images/xwidgets.png
+    scripts:
+      - notebooks/lorenz.py
+
+data_assets:
+  tabular:
+    - data/iris.csv
+  geospatial:
+    - data/Museums_in_DC.geojson
+  visualization_specs:
+    - data/bar.vl.json
+  media:
+    image: data/1024px-Hubble_Interacting_Galaxy_AM_0500-620_(2008-04-24).jpg
+    video: data/jupiter.mp4
+    audio: data/rocket.wav
+  scientific_formats:
+    - data/japan_meterological_agency_201707211555.json
+    - data/zika_assembled_genomes.fasta
+
+narratives:
+  markdown:
+    - narrative/jupyterlab.md
+    - narrative/markdown_python.md
+    - narrative/scipy2017.md
+    - narrative/QConAI.md
+
+presentations:
+  slides:
+    - slides/jupyterlab-slides.pdf
+    - slides/jupyterlab-slides_scipy19.pdf
+
+automation:
+  build:
+    - build.py
+  config:
+    - jupyter_notebook_config.py
+  workflows:
+    - .github/workflows/main.yml
+    - .github/workflows/binder_on_pr.yml

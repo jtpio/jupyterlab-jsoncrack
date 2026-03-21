@@ -1,0 +1,17 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: v4.5.2
+_src_path: https://github.com/jupyterlab/extension-template
+author_email: ''
+author_name: Jeremy Tuloup
+create_claude_symlink: true
+create_gemini_symlink: false
+has_ai_rules: true
+has_binder: false
+has_settings: true
+kind: frontend
+labextension_name: jupyterlab-jsoncrack
+project_short_description: Advanced JSON viewer for JupyterLab
+python_name: jupyterlab_jsoncrack
+repository: https://github.com/jtpio/jupyterlab-jsoncrack
+test: false
+

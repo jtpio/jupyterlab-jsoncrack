@@ -1,0 +1,15 @@
+[project]
+name = "jupyterlab-jsoncrack-demo"
+version = "0.1.0"
+description = "JupyterLite demo for jupyterlab-jsoncrack"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "jupyterlab>=4.5.0",
+    "jupyterlite-core>=0.7.0",
+    "jupyterlite-javascript-kernel>=0.4.0a1",
+    "jupyterlab-jsoncrack",
+]
+
+[tool.uv.sources]
+jupyterlab-jsoncrack = { path = "../" }

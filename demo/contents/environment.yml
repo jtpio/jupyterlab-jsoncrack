@@ -1,0 +1,43 @@
+channels:
+- conda-forge
+- nodefaults
+dependencies:
+- ruamel.yaml
+# applications
+- jupyterlab
+- jupyter-collaboration
+- nbconvert
+- notebook
+# extensions
+- jupyter-offlinenotebook
+- jupyterlab-fasta
+- jupyterlab-geojson
+# R kernel
+- r-irkernel
+- r-ggplot2
+# Python Kernel
+- ipykernel
+- xeus-python
+- ipywidgets
+- ipyleaflet
+- altair
+- bqplot
+- dask
+- matplotlib-base
+- pandas
+- python=3.12
+- scikit-image
+- scikit-learn
+- seaborn-base
+- tensorflow
+- sympy
+- traittypes
+# C++ Kernel
+# - xeus-cling
+# - xtensor
+# - xtensor-blas
+# - xwidgets
+# - xleaflet
+# CLI tools
+- pip
+- vim

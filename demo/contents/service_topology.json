@@ -1,0 +1,80 @@
+{
+  "environment": "demo",
+  "region": "eu-west-1",
+  "gateway": {
+    "name": "api-gateway",
+    "routes": [
+      {
+        "path": "/projects",
+        "methods": ["GET", "POST"],
+        "upstream": {
+          "service": "project-service",
+          "timeoutMs": 1200,
+          "retries": 2
+        }
+      },
+      {
+        "path": "/search",
+        "methods": ["GET"],
+        "upstream": {
+          "service": "search-service",
+          "timeoutMs": 800,
+          "cacheTtlSeconds": 30
+        }
+      },
+      {
+        "path": "/events",
+        "methods": ["GET"],
+        "upstream": {
+          "service": "event-stream",
+          "protocol": "websocket"
+        }
+      }
+    ]
+  },
+  "services": {
+    "project-service": {
+      "language": "python",
+      "owners": ["notebooks", "collaboration"],
+      "dependencies": ["auth-service", "search-service", "event-bus"],
+      "stores": {
+        "primary": {
+          "type": "postgres",
+          "replicas": ["pg-replica-1", "pg-replica-2"]
+        },
+        "cache": {
+          "type": "redis",
+          "mode": "cluster"
+        }
+      }
+    },
+    "search-service": {
+      "language": "typescript",
+      "owners": ["discovery"],
+      "dependencies": ["indexer", "auth-service"],
+      "stores": {
+        "index": {
+          "type": "opensearch",
+          "shards": 3
+        }
+      }
+    },
+    "auth-service": {
+      "language": "rust",
+      "owners": ["platform"],
+      "dependencies": ["identity-store", "event-bus"]
+    },
+    "event-stream": {
+      "language": "go",
+      "owners": ["realtime"],
+      "dependencies": ["event-bus", "presence-service"]
+    }
+  },
+  "observability": {
+    "alerts": {
+      "latencyP95Ms": 900,
+      "errorRate": 0.02
+    },
+    "dashboards": ["traffic-overview", "dependency-health", "regional-capacity"]
+  }
+}
