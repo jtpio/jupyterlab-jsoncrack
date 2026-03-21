@@ -1,4 +1,4 @@
-# jupyterlab_jsoncrack
+# jupyterlab-jsoncrack
 
 [![Github Actions Status](https://github.com/jtpio/jupyterlab-jsoncrack/workflows/Build/badge.svg)](https://github.com/jtpio/jupyterlab-jsoncrack/actions/workflows/build.yml)
 

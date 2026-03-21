@@ -32,6 +32,9 @@ importers:
       '@jupyterlab/ui-components':
         specifier: ^4.5.6
         version: 4.5.6(react@18.3.1)
+      '@lumino/messaging':
+        specifier: ^2.0.4
+        version: 2.0.4
       '@lumino/signaling':
         specifier: ^2.1.5
         version: 2.1.5
@@ -53,6 +56,9 @@ importers:
       react-dom:
         specifier: ^18.3.1
         version: 18.3.1(react@18.3.1)
+      react-zoomable-ui:
+        specifier: ^0.11.0
+        version: 0.11.0(react@18.3.1)
     devDependencies:
       '@jupyterlab/builder':
         specifier: ^4.0.0
