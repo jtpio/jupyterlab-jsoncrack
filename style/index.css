@@ -35,8 +35,15 @@
   font-size: var(--jp-ui-font-size1);
 }
 
+.jp-jupyterlab-jsoncrackContent {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
 .jp-jupyterlab-jsoncrackCanvas {
   flex: 1 1 auto;
+  min-width: 0;
   min-height: 0;
   padding: 12px;
 }
@@ -119,4 +126,190 @@
 .jp-jupyterlab-jsoncrackDocument > .jp-Toolbar > .jp-Toolbar-item {
   height: unset;
   padding-inline: 1px;
+}
+
+/* Inspector panel */
+
+.jp-jupyterlab-jsoncrackInspector {
+  flex: 0 0 280px;
+  border-left: 1px solid var(--jp-border-color2);
+  background: var(--jp-layout-color1);
+  padding: 12px;
+  overflow-y: auto;
+  font-size: var(--jp-ui-font-size1);
+  color: var(--jp-ui-font-color1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jp-jupyterlab-jsoncrackInspectorHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.jp-jupyterlab-jsoncrackInspectorTitle {
+  font-weight: 600;
+  font-size: var(--jp-ui-font-size1);
+}
+
+.jp-jupyterlab-jsoncrackInspectorClose {
+  border: none;
+  background: none;
+  color: var(--jp-ui-font-color2);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 6px;
+  border-radius: var(--jp-border-radius);
+}
+
+.jp-jupyterlab-jsoncrackInspectorClose:hover {
+  background: var(--jp-layout-color2);
+  color: var(--jp-ui-font-color1);
+}
+
+.jp-jupyterlab-jsoncrackInspectorPath {
+  font-family: var(--jp-code-font-family);
+  font-size: var(--jp-code-font-size);
+  color: var(--jp-ui-font-color2);
+  word-break: break-all;
+}
+
+.jp-jupyterlab-jsoncrackInspectorType {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: var(--jp-ui-font-size0);
+  font-weight: 600;
+  background: var(--jp-brand-color3);
+  color: var(--jp-brand-color1);
+}
+
+.jp-jupyterlab-jsoncrackInspectorPlaceholder {
+  color: var(--jp-ui-font-color2);
+  font-style: italic;
+}
+
+.jp-jupyterlab-jsoncrackInspectorFields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.jp-jupyterlab-jsoncrackInspectorField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.jp-jupyterlab-jsoncrackInspectorFieldHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.jp-jupyterlab-jsoncrackInspectorKey {
+  font-family: var(--jp-code-font-family);
+  font-size: var(--jp-code-font-size);
+  font-weight: 600;
+  color: var(--jp-ui-font-color1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jp-jupyterlab-jsoncrackInspectorControl {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.jp-jupyterlab-jsoncrackInspectorControlInput {
+  flex: 1;
+  min-width: 0;
+}
+
+.jp-jupyterlab-jsoncrackInspectorSwatch {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  border: 1px solid var(--jp-border-color1);
+  border-radius: var(--jp-border-radius);
+  background-clip: padding-box;
+}
+
+.jp-jupyterlab-jsoncrackInspectorLabel {
+  font-size: var(--jp-ui-font-size0);
+  font-weight: 600;
+  color: var(--jp-ui-font-color2);
+}
+
+.jp-jupyterlab-jsoncrackInspectorInput,
+.jp-jupyterlab-jsoncrackInspectorTextarea,
+.jp-jupyterlab-jsoncrackInspectorSelect {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 4px 8px;
+  border: 1px solid var(--jp-border-color1);
+  border-radius: var(--jp-border-radius);
+  background: var(--jp-layout-color0);
+  color: var(--jp-ui-font-color1);
+  font-family: var(--jp-code-font-family);
+  font-size: var(--jp-code-font-size);
+}
+
+.jp-jupyterlab-jsoncrackInspectorTextarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.jp-jupyterlab-jsoncrackInspectorInput:focus,
+.jp-jupyterlab-jsoncrackInspectorTextarea:focus,
+.jp-jupyterlab-jsoncrackInspectorSelect:focus {
+  outline: none;
+  border-color: var(--jp-brand-color1);
+  box-shadow: 0 0 0 1px var(--jp-brand-color1);
+}
+
+.jp-jupyterlab-jsoncrackInspectorError {
+  color: var(--jp-error-color1);
+  font-size: var(--jp-ui-font-size0);
+}
+
+.jp-jupyterlab-jsoncrackInspectorActions {
+  display: flex;
+  gap: 8px;
+}
+
+.jp-jupyterlab-jsoncrackInspectorApply,
+.jp-jupyterlab-jsoncrackInspectorCancel {
+  flex: 1;
+  padding: 4px 12px;
+  border: 1px solid var(--jp-border-color1);
+  border-radius: var(--jp-border-radius);
+  font-size: var(--jp-ui-font-size1);
+  cursor: pointer;
+}
+
+.jp-jupyterlab-jsoncrackInspectorApply {
+  background: var(--jp-brand-color1);
+  color: var(--jp-ui-inverse-font-color1);
+  border-color: var(--jp-brand-color1);
+}
+
+.jp-jupyterlab-jsoncrackInspectorApply:hover {
+  background: var(--jp-brand-color0);
+}
+
+.jp-jupyterlab-jsoncrackInspectorCancel {
+  background: var(--jp-layout-color1);
+  color: var(--jp-ui-font-color1);
+}
+
+.jp-jupyterlab-jsoncrackInspectorCancel:hover {
+  background: var(--jp-layout-color2);
 }

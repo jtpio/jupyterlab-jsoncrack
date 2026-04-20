@@ -39,7 +39,6 @@ export class JSONCrackWidgetFactory extends ABCWidgetFactory<
       fileTypes: [...SUPPORTED_FILE_TYPES],
       defaultRendered: [...SUPPORTED_FILE_TYPES],
       modelName: 'text',
-      readOnly: true,
       toolbarFactory: options.toolbarFactory
     });
     this._settings = options.settings;

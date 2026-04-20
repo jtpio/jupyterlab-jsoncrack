@@ -2,30 +2,37 @@ import { IThemeManager, ReactWidget } from '@jupyterlab/apputils';
 import { DocumentRegistry } from '@jupyterlab/docregistry';
 import { ISettingRegistry } from '@jupyterlab/settingregistry';
 import { JSONCrack } from 'jsoncrack-react';
+import type { NodeData } from 'jsoncrack-react';
 import { Message } from '@lumino/messaging';
 import * as React from 'react';
 import { ViewPort } from 'react-zoomable-ui';
 
+import { applyValueEdits } from './editing';
+import type { IValueEdit } from './editing';
+import {
+  JSONCrackDocumentFormat,
+  JSONCrackRenderableInput,
+  getJSONCrackDocumentFormat,
+  prepareJSONCrackInput
+} from './formats';
 import { jsonCrackIcon } from './icons';
+import { InspectorPanel } from './inspector';
 import {
   IJSONCrackSettings,
   FACTORY_NAME,
   getJSONCrackSettings,
   getJSONCrackTheme
 } from './settings';
-import {
-  JSONCrackRenderableInput,
-  getJSONCrackDocumentFormat,
-  prepareJSONCrackInput
-} from './formats';
 
 interface IJSONCrackPanelProps {
   isReady: boolean;
   input: JSONCrackRenderableInput | null;
   formatError: string | null;
+  format: JSONCrackDocumentFormat;
   settings: IJSONCrackSettings;
   theme: 'light' | 'dark';
   onViewportCreate: (viewport: ViewPort) => void;
+  onValueChange: (edits: IValueEdit[]) => void;
 }
 
 interface IJSONCrackViewerOptions {
@@ -39,7 +46,13 @@ interface IJSONCrackViewerOptions {
  */
 function JSONCrackPanel(props: IJSONCrackPanelProps): JSX.Element {
   const [parseError, setParseError] = React.useState<string | null>(null);
+  const [selectedNode, setSelectedNode] = React.useState<NodeData | null>(null);
   const viewerError = props.formatError ?? parseError;
+
+  // Clear selection when document content changes (node IDs become stale).
+  React.useEffect(() => {
+    setSelectedNode(null);
+  }, [props.input]);
 
   if (!props.isReady) {
     return (
@@ -65,39 +78,50 @@ function JSONCrackPanel(props: IJSONCrackPanelProps): JSX.Element {
         </div>
       ) : null}
       {props.input ? (
-        <div className="jp-jupyterlab-jsoncrackCanvas">
-          <JSONCrack
-            json={props.input}
-            theme={props.theme}
-            layoutDirection={props.settings.layoutDirection}
-            showControls={true}
-            showGrid={true}
-            trackpadZoom={props.settings.trackpadZoom}
-            centerOnLayout={props.settings.centerOnLayout}
-            maxRenderableNodes={props.settings.maxRenderableNodes}
-            className="jp-jupyterlab-jsoncrackCanvasRoot"
-            style={{ height: '100%' }}
-            onViewportCreate={props.onViewportCreate}
-            onParse={() => {
-              setParseError(null);
-            }}
-            onParseError={error => {
-              setParseError(error.message);
-            }}
-            renderNodeLimitExceeded={(nodeCount, maxRenderableNodes) => (
-              <div className="jp-jupyterlab-jsoncrackPlaceholder">
-                <p>
-                  Rendering stopped at {nodeCount.toLocaleString()} nodes
-                  because the current limit is{' '}
-                  {maxRenderableNodes.toLocaleString()}.
-                </p>
-                <p>
-                  Increase <code>maxRenderableNodes</code> in the extension
-                  settings to allow larger graphs.
-                </p>
-              </div>
-            )}
-          />
+        <div className="jp-jupyterlab-jsoncrackContent">
+          <div className="jp-jupyterlab-jsoncrackCanvas">
+            <JSONCrack
+              json={props.input}
+              theme={props.theme}
+              layoutDirection={props.settings.layoutDirection}
+              showControls={true}
+              showGrid={true}
+              trackpadZoom={props.settings.trackpadZoom}
+              centerOnLayout={props.settings.centerOnLayout}
+              maxRenderableNodes={props.settings.maxRenderableNodes}
+              className="jp-jupyterlab-jsoncrackCanvasRoot"
+              style={{ height: '100%' }}
+              onViewportCreate={props.onViewportCreate}
+              onNodeClick={setSelectedNode}
+              onParse={() => {
+                setParseError(null);
+              }}
+              onParseError={error => {
+                setParseError(error.message);
+              }}
+              renderNodeLimitExceeded={(nodeCount, maxRenderableNodes) => (
+                <div className="jp-jupyterlab-jsoncrackPlaceholder">
+                  <p>
+                    Rendering stopped at {nodeCount.toLocaleString()} nodes
+                    because the current limit is{' '}
+                    {maxRenderableNodes.toLocaleString()}.
+                  </p>
+                  <p>
+                    Increase <code>maxRenderableNodes</code> in the extension
+                    settings to allow larger graphs.
+                  </p>
+                </div>
+              )}
+            />
+          </div>
+          {selectedNode ? (
+            <InspectorPanel
+              selectedNode={selectedNode}
+              format={props.format}
+              onValueChange={props.onValueChange}
+              onDismiss={() => setSelectedNode(null)}
+            />
+          ) : null}
         </div>
       ) : (
         <div className="jp-jupyterlab-jsoncrackPlaceholder">
@@ -146,9 +170,10 @@ export class JSONCrackViewer extends ReactWidget {
 
   protected render(): JSX.Element {
     const settings = getJSONCrackSettings(this._settings);
+    const format = getJSONCrackDocumentFormat(this._context.localPath);
     const preparedInput = prepareJSONCrackInput(
       this._context.model.toString(),
-      getJSONCrackDocumentFormat(this._context.localPath)
+      format
     );
 
     return (
@@ -156,9 +181,11 @@ export class JSONCrackViewer extends ReactWidget {
         isReady={this._context.isReady}
         input={preparedInput.data}
         formatError={preparedInput.error}
+        format={format}
         settings={settings}
         theme={getJSONCrackTheme(this._themeManager)}
         onViewportCreate={this._onViewportCreate}
+        onValueChange={this._handleValueChange}
       />
     );
   }
@@ -183,6 +210,23 @@ export class JSONCrackViewer extends ReactWidget {
   private _onThemeChanged(): void {
     this.update();
   }
+
+  private _handleValueChange = (edits: IValueEdit[]): void => {
+    if (edits.length === 0) {
+      return;
+    }
+    const format = getJSONCrackDocumentFormat(this._context.localPath);
+    if (format !== 'json' && format !== 'yaml') {
+      return;
+    }
+    try {
+      const source = this._context.model.toString();
+      const newSource = applyValueEdits(source, format, edits);
+      this._context.model.fromString(newSource);
+    } catch (err) {
+      console.error('Failed to apply value edit:', err);
+    }
+  };
 
   private readonly _context: DocumentRegistry.IContext<DocumentRegistry.ICodeModel>;
   private _onViewportCreate = (viewport: ViewPort): void => {
